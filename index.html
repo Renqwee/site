@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REN — البوتات</title>
+<meta name="description" content="روابط بوتات REN على تيليجرام">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="REN — البوتات">
+<meta property="og:description" content="روابط بوتات REN على تيليجرام">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --surface:#0f0f11;
+    --surface-2:#141417;
+    --line:#232327;
+    --line-strong:#33333a;
+    --text:#f2f2f3;
+    --text-2:#a1a1a8;
+    --text-3:#6b6b73;
+    --radius:14px;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;
+    font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;
+  }
+
+  /* إضاءة علوية خفيفة + حبيبات */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(900px 480px at 50% -18%,rgba(255,255,255,.055),transparent 70%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.028;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:72px 24px 40px;flex:1}
+
+  /* ===== الترويسة ===== */
+  header{text-align:center;padding-bottom:44px;border-bottom:1px solid var(--line);margin-bottom:44px}
+  .mark{
+    position:relative;width:96px;height:96px;margin:0 auto 24px;border-radius:24px;
+    overflow:hidden;background:var(--surface-2);
+    border:1px solid var(--line-strong);
+    box-shadow:0 24px 60px -24px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .mark img{width:100%;height:100%;object-fit:cover;display:block}
+  .mark .fallback{
+    position:absolute;inset:0;display:none;place-items:center;
+    font-weight:700;font-size:30px;letter-spacing:2px;color:var(--text);
+    background:linear-gradient(160deg,#2a2a2f,#111114);
+  }
+  .mark.no-img img{display:none}
+  .mark.no-img .fallback{display:grid}
+
+  h1{font-size:34px;font-weight:600;letter-spacing:-.4px}
+  .tagline{color:var(--text-2);font-size:15.5px;margin-top:8px;font-weight:300}
+  .meta{
+    display:inline-flex;align-items:center;gap:9px;margin-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--text-3);
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--surface);
+  }
+  .meta .live{width:6px;height:6px;border-radius:50%;background:#8d8d95;
+    box-shadow:0 0 0 0 rgba(141,141,149,.5);animation:pulse 2.6s ease-out infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(141,141,149,0)}100%{box-shadow:0 0 0 0 rgba(141,141,149,0)}}
+
+  /* ===== القائمة ===== */
+  .section-label{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:1.2px;color:var(--text-3);
+    text-transform:uppercase;margin-bottom:16px;
+  }
+  .list{display:flex;flex-direction:column;gap:12px}
+
+  .card{
+    position:relative;display:block;text-decoration:none;color:inherit;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 26px;overflow:hidden;
+    transition:border-color .25s ease,background .25s ease,transform .25s ease;
+    animation:rise .55s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card::after{
+    content:"";position:absolute;top:0;right:0;left:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+    opacity:0;transition:opacity .3s ease;
+  }
+  .card:hover{border-color:var(--line-strong);background:var(--surface-2);transform:translateY(-2px)}
+  .card:hover::after{opacity:1}
+  .card:focus-visible{outline:2px solid #55555f;outline-offset:3px}
+
+  .row{display:flex;align-items:flex-start;gap:18px}
+  .num{
+    flex:none;font-family:var(--mono);font-size:12px;color:var(--text-3);
+    border:1px solid var(--line);border-radius:9px;width:34px;height:34px;
+    display:grid;place-items:center;margin-top:2px;transition:color .25s,border-color .25s;
+  }
+  .card:hover .num{color:var(--text);border-color:var(--line-strong)}
+  .body{flex:1;min-width:0}
+  .name{font-size:18px;font-weight:600;letter-spacing:-.2px}
+  .handle{font-family:var(--mono);font-size:12.5px;color:var(--text-3);margin-top:3px;direction:ltr;text-align:right}
+  .desc{color:var(--text-2);font-size:14.5px;font-weight:300;margin-top:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .tag{
+    font-size:11.5px;font-weight:400;color:var(--text-3);
+    border:1px solid var(--line);border-radius:7px;padding:4px 10px;
+    background:var(--bg);transition:color .25s,border-color .25s;
+  }
+  .card:hover .tag{color:var(--text-2);border-color:var(--line-strong)}
+
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;
+        margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--text)}
+  .open svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;
+            stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+  .card:hover .open svg{transform:translateX(-4px)}
+  .copy{
+    background:transparent;border:1px solid var(--line);color:var(--text-3);
+    border-radius:9px;padding:7px 13px;font-family:var(--mono);font-size:11.5px;
+    cursor:pointer;transition:.2s;position:relative;z-index:2;
+  }
+  .copy:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-2)}
+  .copy:active{transform:scale(.96)}
+
+  footer{position:relative;z-index:1;text-align:center;padding:28px 24px 40px;
+         color:var(--text-3);font-size:13px;font-weight:300;
+         border-top:1px solid var(--line);max-width:760px;margin:0 auto;width:100%}
+  footer .sig{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--text-2)}
+
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
+    background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text);
+    padding:11px 20px;border-radius:10px;font-size:13.5px;z-index:99;
+    box-shadow:0 18px 40px -16px rgba(0,0,0,.9);
+    transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .3s;opacity:0;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:560px){
+    .wrap{padding:52px 18px 32px}
+    h1{font-size:28px}
+    .card{padding:20px}
+    .row{gap:14px}
+    .foot{flex-direction:row}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="mark" id="mark">
+      <img src="logo.png" alt="شعار REN" id="logo">
+      <div class="fallback">REN</div>
+    </div>
+    <h1>REN</h1>
+    <p class="tagline">بوتات تيليجرام — أدوات بسيطة تشتغل صح</p>
+    <div class="meta"><span class="live"></span> بوتان متاحان الآن</div>
+  </header>
+
+  <main>
+    <p class="section-label">البوتات</p>
+    <div class="list">
+
+      <a class="card" href="https://t.me/Ren_TRPTbot" target="_blank" rel="noopener noreferrer" style="animation-delay:.05s">
+        <div class="row">
+          <span class="num">01</span>
+          <div class="body">
+            <h2 class="name">Ren Tracker</h2>
+            <p class="handle">@Ren_TRPTbot</p>
+            <p class="desc">تتبّع المنتجات وتنبيهك فور تغيّر السعر، أو نزوله لسعر تحدده، أو نقص الكمية، أو رجوع المنتج للتوفّر.</p>
+            <div class="tags">
+              <span class="tag">تغيّر السعر</span>
+              <span class="tag">سعر مستهدف</span>
+              <span class="tag">نقص الكمية</span>
+              <span class="tag">توفّر المنتج</span>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="open">فتح البوت
+            <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
+          </span>
+          <button class="copy" type="button" data-url="https://t.me/Ren_TRPTbot">نسخ الرابط</button>
+        </div>
+      </a>
+
+      <a class="card" href="https://t.me/cv_creatore_bot" target="_blank" rel="noopener noreferrer" style="animation-delay:.14s">
+        <div class="row">
+          <span class="num">02</span>
+          <div class="body">
+            <h2 class="name">CV Creator</h2>
+            <p class="handle">@cv_creatore_bot</p>
+            <p class="desc">إنشاء سيرة ذاتية متوافقة مع أنظمة الفرز الآلي ATS، بتنسيق نظيف يقرأه النظام قبل ما يوصل للموظف.</p>
+            <div class="tags">
+              <span class="tag">متوافق مع ATS</span>
+              <span class="tag">تنسيق نظيف</span>
+              <span class="tag">تصدير PDF</span>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="open">فتح البوت
+            <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
+          </span>
+          <button class="copy" type="button" data-url="https://t.me/cv_creatore_bot">نسخ الرابط</button>
+        </div>
+      </a>
+
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p class="sig">REN</p>
+  <p>جميع الحقوق محفوظة &copy; <span id="year">2026</span></p>
+</footer>
+
+<div class="toast" id="toast">تم نسخ الرابط</div>
+
+<script>
+  // بديل الشعار إذا ما كان ملف logo.png موجوداً
+  var logo = document.getElementById('logo');
+  logo.addEventListener('error', function(){ document.getElementById('mark').classList.add('no-img'); });
+  if (logo.complete && logo.naturalWidth === 0) document.getElementById('mark').classList.add('no-img');
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var toast = document.getElementById('toast'), t;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(t);
+    t = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      navigator.clipboard.writeText(btn.dataset.url)
+        .then(function(){ showToast('تم نسخ الرابط'); })
+        .catch(function(){ showToast('تعذّر النسخ'); });
+    });
+  });
+</script>
+</body>
+</html>
