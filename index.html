@@ -41,18 +41,17 @@
 
   /* ===== الواجهة ===== */
   .plate{
-    position:relative;height:min(68vh,600px);min-height:360px;
-    max-width:1000px;margin:0 auto;overflow:hidden;
+    position:relative;height:min(74vh,660px);min-height:380px;
+    max-width:1160px;margin:0 auto;overflow:hidden;
   }
   .plate img{
-    width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;
-    mix-blend-mode:lighten;
-    -webkit-mask-image:linear-gradient(#000 42%,transparent 97%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
-    mask-image:linear-gradient(#000 42%,transparent 97%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+    width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;
+    -webkit-mask-image:linear-gradient(#000 40%,transparent 90%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+    mask-image:linear-gradient(#000 40%,transparent 90%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
     -webkit-mask-composite:source-in;mask-composite:intersect;
   }
-  .title{position:relative;margin-top:-118px;text-align:center}
-  h1{font-size:clamp(84px,15vw,150px);line-height:1;font-weight:400;letter-spacing:.06em;margin-inline-end:-.06em}
+  .title{position:relative;margin-top:-150px;text-align:center}
+  h1{font-size:clamp(96px,16vw,176px);line-height:1;font-weight:400;letter-spacing:.06em;margin-inline-end:-.06em}
   .tagline{font-size:22px;color:var(--ash);margin-top:14px}
   nav{
     display:flex;justify-content:center;gap:0 44px;flex-wrap:wrap;
@@ -71,20 +70,13 @@
   .note{color:var(--ash);font-size:17px;margin-top:10px;max-width:58ch}
 
   /* كتاب بغلافه */
-  .book{display:grid;grid-template-columns:270px 1fr;gap:48px;align-items:center}
+  .book{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center}
   .cover{display:block;line-height:0;border:1px solid var(--plate);padding:7px}
   .cover img{width:100%;height:auto}
-  .cover.type{
-    aspect-ratio:640/942;background:var(--ink-deep) content-box;line-height:1.2;text-decoration:none;
-    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-    text-align:center;direction:ltr;
-  }
-  .cover.type span:first-child{margin-top:30px}
-  .cover.type i{margin-bottom:28px}
-  .cover.type b{font-size:33px;font-weight:400}
-  .cover.type b small{display:block;font-size:19px;margin:7px 0}
-  .cover.type span{font-size:17px;color:var(--ash)}
-  .cover.type i{width:54px;border-top:3px double var(--ash)}
+  .cover.type{position:relative;text-align:center;text-decoration:none;direction:ltr}
+  .cover.type span{position:absolute;inset:8% 7% auto;line-height:1.16;font-size:33px}
+  .cover.type small{display:block;font-size:19px;line-height:1.5}
+  .cover.type small.author{font-size:16px;color:var(--ash);margin-top:12px}
 
   .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
   .main{
@@ -97,6 +89,36 @@
     text-decoration:underline;text-decoration-color:var(--ash);text-decoration-thickness:1px;text-underline-offset:8px;
   }
   .link:hover{text-decoration-color:var(--paper)}
+
+  /* من داخل الكتاب */
+  h4{font-size:24px;font-weight:700;line-height:1.5}
+  .inside{margin-top:64px}
+  .pages{
+    display:flex;gap:16px;margin-top:18px;padding-bottom:16px;overflow-x:auto;
+    scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--plate) transparent;
+  }
+  .pages button{flex:none;width:196px;padding:0;border:1px solid var(--plate);background:none;cursor:zoom-in;line-height:0;scroll-snap-align:start}
+  .pages button:hover{border-color:var(--ash)}
+  .pages button:focus-visible{outline-offset:-3px}
+  .pages img{width:100%;height:auto}
+  dialog{margin:auto;padding:0;border:1px solid var(--plate);background:var(--ink-deep);line-height:0;max-width:none;max-height:none}
+  dialog::backdrop{background:rgba(8,9,10,.88)}
+  dialog img{display:block;height:min(90vh,calc(92vw*1.4706));width:auto;cursor:zoom-out}
+
+  /* حروف ساكتة */
+  .quiet{margin-top:56px;padding:34px 0 8px;border-top:3px double var(--plate)}
+  .words{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin-top:20px}
+  .words li+li{border-inline-start:1px solid var(--plate)}
+  .words button{
+    width:100%;padding:14px 6px 16px;background:none;border:0;color:var(--paper);
+    font:inherit;cursor:pointer;line-height:1.5;
+  }
+  .words b{display:block;direction:ltr;font-size:33px;font-weight:400}
+  .words s{color:#77756d;text-decoration-thickness:1px}
+  .words button:hover b,.words .on b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:9px}
+  .words .on{background:var(--paper);color:var(--ink)}
+  .words small{font-size:17px;color:var(--ash)}
+  .words .on small{color:inherit}
 
   /* البوتات */
   .bots{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--plate)}
@@ -118,9 +140,9 @@
 
   @media (max-width:720px){
     .wrap{padding:0 22px}
-    .plate{height:50vh;min-height:320px}
-    .plate img{object-position:66% 34%}
-    .title{margin-top:-84px}
+    .plate{height:54vh;min-height:340px}
+    .plate img{object-position:66% 14%}
+    .title{margin-top:-104px}
     .tagline{font-size:20px}
     nav{gap:0 26px;margin-top:26px}
     nav a{font-size:18.5px}
@@ -128,9 +150,20 @@
     h2{font-size:33px}
     h3{font-size:27px}
     .book{grid-template-columns:1fr;gap:34px}
-    .cover{width:min(230px,70vw);margin:0 auto}
+    .cover{width:min(250px,74vw);margin:0 auto}
+    .cover.type span{font-size:26px;inset-block-start:7%}
+    .cover.type small{font-size:16px}
+    .cover.type small.author{font-size:14px;margin-top:6px}
     .actions{gap:12px 20px}
     .main{padding-inline:20px}
+    .inside{margin-top:48px}
+    .pages{gap:12px;margin-inline:-22px;padding-inline:22px;scroll-padding-inline:22px}
+    .pages button{width:158px}
+    h4{font-size:22px}
+    .words{grid-template-columns:repeat(3,1fr)}
+    .words li:nth-child(4){border-inline-start:0}
+    .words li:nth-child(n+4){border-top:1px solid var(--plate)}
+    .words b{font-size:29px}
     .bots{grid-template-columns:1fr}
     .bot:first-child{padding:26px 0 30px;border-inline-end:0;border-bottom:1px solid var(--plate)}
     .bot:last-child{padding:26px 0 0}
@@ -141,7 +174,7 @@
 <body>
 
 <header>
-  <div class="plate"><img src="img/riders.jpg" width="1600" height="1322" alt="رسمة قديمة لفرسان على خيولهم"></div>
+  <div class="plate"><img src="img/riders.webp" srcset="img/riders-960.webp 960w, img/riders.webp 1700w" sizes="(max-width:720px) 150vw, 1160px" width="1700" height="1404" alt="فرسان على خيولهم، بأسلوب الحفر القديم" fetchpriority="high"></div>
   <div class="wrap title">
     <h1>REN</h1>
     <p class="tagline">كتب تعليمية، وروايات تُقرأ من المتصفح، وبوتات تيليجرام</p>
@@ -176,6 +209,32 @@
         </div>
       </div>
     </article>
+
+    <div class="inside">
+      <h4>من داخل الكتاب</h4>
+      <div class="pages" id="pages" tabindex="0" aria-label="صفحات من الكتاب">
+        <button type="button" aria-label="كبّر افتتاحية الفصل الأول"><img src="img/page-5.webp" width="777" height="1142" alt="افتتاحية الفصل الأول" loading="lazy"></button>
+        <button type="button" aria-label="كبّر صفحة الحروف التي لا تُنطق"><img src="img/page-9.webp" width="777" height="1142" alt="صفحة الحروف التي لا تُنطق" loading="lazy"></button>
+        <button type="button" aria-label="كبّر افتتاحية الفصل الرابع"><img src="img/page-43.webp" width="777" height="1142" alt="افتتاحية الفصل الرابع" loading="lazy"></button>
+        <button type="button" aria-label="كبّر صفحة الساعة والوقت"><img src="img/page-21.webp" width="777" height="1142" alt="صفحة الساعة والوقت" loading="lazy"></button>
+        <button type="button" aria-label="كبّر افتتاحية الفصل السابع"><img src="img/page-78.webp" width="777" height="1142" alt="افتتاحية الفصل السابع" loading="lazy"></button>
+        <button type="button" aria-label="كبّر صفحة محادثة وأسماء الإشارة"><img src="img/page-19.webp" width="777" height="1142" alt="صفحة محادثة وأسماء الإشارة" loading="lazy"></button>
+        <button type="button" aria-label="كبّر افتتاحية الفصل التاسع"><img src="img/page-107.webp" width="777" height="1142" alt="افتتاحية الفصل التاسع" loading="lazy"></button>
+        <button type="button" aria-label="كبّر افتتاحية الفصل السادس عشر"><img src="img/page-186.webp" width="777" height="1142" alt="افتتاحية الفصل السادس عشر" loading="lazy"></button>
+      </div>
+    </div>
+
+    <div class="quiet">
+      <h4>في كل كلمة هنا حرف ينكتب وما ينطق. اضغطها واسمع.</h4>
+      <ul class="words" id="words">
+        <li><button type="button" data-w="know" aria-label="اسمع know"><b lang="en"><s>k</s>now</b><small>يعرف</small></button></li>
+        <li><button type="button" data-w="write" aria-label="اسمع write"><b lang="en"><s>w</s>rite</b><small>يكتب</small></button></li>
+        <li><button type="button" data-w="listen" aria-label="اسمع listen"><b lang="en">lis<s>t</s>en</b><small>يستمع</small></button></li>
+        <li><button type="button" data-w="castle" aria-label="اسمع castle"><b lang="en">cas<s>t</s>le</b><small>قلعة</small></button></li>
+        <li><button type="button" data-w="hour" aria-label="اسمع hour"><b lang="en"><s>h</s>our</b><small>ساعة</small></button></li>
+        <li><button type="button" data-w="walk" aria-label="اسمع walk"><b lang="en">wa<s>l</s>k</b><small>يمشي</small></button></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ============ الروايات ============ -->
@@ -185,9 +244,8 @@
 
     <article class="book">
       <a class="cover type" href="https://renqwee.github.io/monte-cristo-reader/dist/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <span>Alexandre Dumas</span>
-        <b>The Count <small>of</small> Monte Cristo</b>
-        <i></i>
+        <img src="img/monte-cristo.webp" width="640" height="942" alt="" loading="lazy">
+        <span>The Count <small>of</small> Monte Cristo <small class="author">Alexandre Dumas</small></span>
       </a>
       <div>
         <h3><bdi>The Count of Monte Cristo</bdi></h3>
@@ -232,6 +290,7 @@
   <footer>جميع الحقوق محفوظة &copy; <bdi>REN <span id="year">2026</span></bdi></footer>
 </main>
 
+<dialog id="zoom" aria-label="صفحة مكبّرة"><img alt=""></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -244,6 +303,30 @@
     clearTimeout(t);
     t = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
   }
+
+  // تكبير صفحات الكتاب
+  var zoom = document.getElementById('zoom'), big = zoom.querySelector('img');
+  document.querySelectorAll('#pages button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var img = btn.querySelector('img');
+      big.src = img.src; big.alt = img.alt; zoom.showModal();
+    });
+  });
+  zoom.addEventListener('click', function(){ zoom.close(); });
+
+  // نطق الكلمات
+  var sound = new Audio(), playing = null;
+  function quiet(){ if (playing) playing.classList.remove('on'); playing = null; }
+  sound.addEventListener('ended', quiet);
+  document.querySelectorAll('#words button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      quiet(); playing = btn; btn.classList.add('on');
+      sound.src = 'audio/' + btn.dataset.w + '.mp3';
+      sound.play().catch(function(e){
+        if (e.name !== 'AbortError') { quiet(); showToast('الصوت ما اشتغل، تأكد من اتصالك'); }
+      });
+    });
+  });
 
   document.querySelectorAll('.copy').forEach(function(btn){
     btn.addEventListener('click', function(){
