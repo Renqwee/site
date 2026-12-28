@@ -3,319 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REN — البوتات والروايات</title>
-<meta name="description" content="بوتات تيليجرام وروايات للقراءة على الويب من REN">
+<title>REN: كتب تعليمية وروايات وبوتات</title>
+<meta name="description" content="كتب تعليمية مجانية، وروايات تُقرأ من المتصفح، وبوتات تيليجرام من REN">
+<meta name="theme-color" content="#141618">
 <link rel="icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://renqwee.github.io/site/">
 <meta property="og:title" content="REN">
-<meta property="og:description" content="بوتات تيليجرام وروايات للقراءة على الويب">
-<meta property="og:image" content="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta property="og:description" content="كتب تعليمية مجانية، وروايات تُقرأ من المتصفح، وبوتات تيليجرام">
+<meta property="og:image" content="https://renqwee.github.io/site/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* الخطوط: أميري للعربي، و Old Standard للإنجليزي */
+  @font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+  @font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+  @font-face{font-family:"Old Standard";font-weight:400;font-display:swap;src:url(fonts/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Old Standard";font-weight:700;font-display:swap;src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2")}
+
   :root{
-    --bg:#0a0a0b;
-    --surface:#0f0f11;
-    --surface-2:#141417;
-    --line:#232327;
-    --line-strong:#33333a;
-    --text:#f2f2f3;
-    --text-2:#a1a1a8;
-    --text-3:#6b6b73;
-    --radius:14px;
-    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --ink:#141618;       /* خلفية الصفحة */
+    --ink-deep:#0c0d0e;  /* لوحات الأغلفة */
+    --plate:#33373a;     /* الخطوط الفاصلة */
+    --paper:#e2ddd0;     /* النص والأزرار */
+    --ash:#aba79b;       /* النص الثانوي */
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
-    font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
-    background:var(--bg);color:var(--text);min-height:100vh;
-    font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased;
-    display:flex;flex-direction:column;
+    background:var(--ink);color:var(--paper);
+    font:400 19px/1.8 "Old Standard","Amiri","Traditional Arabic","Times New Roman",serif;
+    -webkit-font-smoothing:antialiased;
   }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(900px 480px at 50% -18%,rgba(255,255,255,.055),transparent 70%);
-  }
-  body::after{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.028;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px}
 
-  .wrap{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:72px 24px 40px;flex:1}
+  /* ===== الواجهة ===== */
+  .plate{
+    position:relative;height:min(68vh,600px);min-height:360px;
+    max-width:1000px;margin:0 auto;overflow:hidden;
+  }
+  .plate img{
+    width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;
+    mix-blend-mode:lighten;
+    -webkit-mask-image:linear-gradient(#000 42%,transparent 97%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+    mask-image:linear-gradient(#000 42%,transparent 97%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
+  }
+  .title{position:relative;margin-top:-118px;text-align:center}
+  h1{font-size:clamp(84px,15vw,150px);line-height:1;font-weight:400;letter-spacing:.06em;margin-inline-end:-.06em}
+  .tagline{font-size:22px;color:var(--ash);margin-top:14px}
+  nav{
+    display:flex;justify-content:center;gap:0 44px;flex-wrap:wrap;
+    margin-top:34px;border-block:3px double var(--plate);
+  }
+  nav a{padding:13px 2px;font-size:20px;text-decoration:none}
+  nav a:hover{text-decoration:underline;text-underline-offset:9px;text-decoration-thickness:1px}
 
-  /* ===== الترويسة ===== */
-  header{text-align:center;padding-bottom:36px;border-bottom:1px solid var(--line);margin-bottom:12px}
-  .mark{
-    position:relative;width:96px;height:96px;margin:0 auto 24px;border-radius:24px;
-    overflow:hidden;background:var(--surface-2);border:1px solid var(--line-strong);
-    box-shadow:0 24px 60px -24px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
-  }
-  .mark img{width:100%;height:100%;object-fit:cover;display:block}
-  .mark .fallback{
-    position:absolute;inset:0;display:none;place-items:center;
-    font-weight:700;font-size:30px;letter-spacing:2px;color:var(--text);
-    background:linear-gradient(160deg,#2a2a2f,#111114);
-  }
-  .mark.no-img img{display:none}
-  .mark.no-img .fallback{display:grid}
+  /* ===== الأقسام ===== */
+  section{padding-top:84px;scroll-margin-top:0}
+  h2{font-size:38px;line-height:1.4;font-weight:700}
+  .sub{color:var(--ash);margin-bottom:34px}
+  h3{font-size:30px;line-height:1.35;font-weight:700}
+  .by{color:var(--ash)}
+  .desc{margin-top:12px;max-width:58ch}
+  .note{color:var(--ash);font-size:17px;margin-top:10px;max-width:58ch}
 
-  h1{font-size:34px;font-weight:600;letter-spacing:-.4px}
-  .tagline{color:var(--text-2);font-size:15.5px;margin-top:8px;font-weight:300}
+  /* كتاب بغلافه */
+  .book{display:grid;grid-template-columns:270px 1fr;gap:48px;align-items:center}
+  .cover{display:block;line-height:0;border:1px solid var(--plate);padding:7px}
+  .cover img{width:100%;height:auto}
+  .cover.type{
+    aspect-ratio:640/942;background:var(--ink-deep) content-box;line-height:1.2;text-decoration:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    text-align:center;direction:ltr;
+  }
+  .cover.type span:first-child{margin-top:30px}
+  .cover.type i{margin-bottom:28px}
+  .cover.type b{font-size:33px;font-weight:400}
+  .cover.type b small{display:block;font-size:19px;margin:7px 0}
+  .cover.type span{font-size:17px;color:var(--ash)}
+  .cover.type i{width:54px;border-top:3px double var(--ash)}
 
-  /* تنقل بين الأقسام */
-  nav{display:flex;justify-content:center;gap:8px;margin-top:24px}
-  nav a{
-    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-    color:var(--text-2);font-size:14px;font-weight:500;
-    border:1px solid var(--line);border-radius:10px;padding:8px 16px;
-    background:var(--surface);transition:.22s;
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px}
+  .main{
+    background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;
+    padding:9px 26px 10px;border:1px solid var(--paper);
   }
-  nav a:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-2)}
-  nav a img{width:17px;height:17px;filter:invert(1);opacity:.6;transition:opacity .22s}
-  nav a:hover img{opacity:1}
-  nav a span.n{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+  .main:hover{background:transparent;color:var(--paper)}
+  .link{
+    background:none;border:0;color:var(--paper);font:inherit;cursor:pointer;padding:6px 0;
+    text-decoration:underline;text-decoration-color:var(--ash);text-decoration-thickness:1px;text-underline-offset:8px;
+  }
+  .link:hover{text-decoration-color:var(--paper)}
 
-  /* ===== عنوان القسم ===== */
-  section{padding-top:44px;scroll-margin-top:24px}
-  .section-head{display:flex;align-items:center;gap:13px;margin-bottom:6px}
-  .section-head .ico{
-    width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;
-    background:var(--surface-2);border:1px solid var(--line);
-  }
-  .section-head .ico img{width:21px;height:21px;filter:invert(1);opacity:.85}
-  .section-head h2{font-size:21px;font-weight:600;letter-spacing:-.2px}
-  .section-head .count{
-    font-family:var(--mono);font-size:11.5px;color:var(--text-3);
-    border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-inline-start:auto;
-  }
-  .section-sub{color:var(--text-3);font-size:13.5px;font-weight:300;margin:0 0 20px 51px;padding-inline-start:51px}
-  .list{display:flex;flex-direction:column;gap:12px}
+  /* البوتات */
+  .bots{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--plate)}
+  .bot{padding:30px 0 6px;display:flex;flex-direction:column}
+  .bot:first-child{padding-inline-end:38px;border-inline-end:1px solid var(--plate)}
+  .bot:last-child{padding-inline-start:38px}
+  .bot .by{direction:ltr;text-align:right}
+  .bot .actions{margin-top:auto;padding-top:24px}
 
-  /* ===== البطاقة ===== */
-  .card{
-    position:relative;display:block;text-decoration:none;color:inherit;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px 26px;overflow:hidden;
-    transition:border-color .25s ease,background .25s ease,transform .25s ease;
-    animation:rise .55s cubic-bezier(.16,1,.3,1) both;
-  }
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .card::after{
-    content:"";position:absolute;top:0;right:0;left:0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
-    opacity:0;transition:opacity .3s ease;
-  }
-  .card:hover{border-color:var(--line-strong);background:var(--surface-2);transform:translateY(-2px)}
-  .card:hover::after{opacity:1}
-  .card:focus-visible{outline:2px solid #55555f;outline-offset:3px}
+  .soon{color:var(--ash);margin-top:40px;padding-top:20px;border-top:1px solid var(--plate)}
 
-  .row{display:flex;align-items:flex-start;gap:18px}
-  .num{
-    flex:none;font-family:var(--mono);font-size:12px;color:var(--text-3);
-    border:1px solid var(--line);border-radius:9px;width:34px;height:34px;
-    display:grid;place-items:center;margin-top:2px;transition:color .25s,border-color .25s;
-  }
-  .card:hover .num{color:var(--text);border-color:var(--line-strong)}
-  .body{flex:1;min-width:0}
-  .name{font-size:18px;font-weight:600;letter-spacing:-.2px}
-  .handle{font-family:var(--mono);font-size:12.5px;color:var(--text-3);margin-top:3px;
-          direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .desc{color:var(--text-2);font-size:14.5px;font-weight:300;margin-top:12px}
-  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-  .tag{
-    font-size:11.5px;font-weight:400;color:var(--text-3);
-    border:1px solid var(--line);border-radius:7px;padding:4px 10px;
-    background:var(--bg);transition:color .25s,border-color .25s;
-  }
-  .card:hover .tag{color:var(--text-2);border-color:var(--line-strong)}
-
-  .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;
-        margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-  .open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--text)}
-  .open svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;
-            stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
-  .card:hover .open svg{transform:translateX(-4px)}
-  .copy{
-    background:transparent;border:1px solid var(--line);color:var(--text-3);
-    border-radius:9px;padding:7px 13px;font-family:var(--mono);font-size:11.5px;
-    cursor:pointer;transition:.2s;position:relative;z-index:2;
-  }
-  .copy:hover{color:var(--text);border-color:var(--line-strong);background:var(--surface-2)}
-  .copy:active{transform:scale(.96)}
-
-  /* لافتة "قريباً" في نهاية القسم القابل للتوسّع */
-  .soon{
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    border:1px dashed var(--line);border-radius:var(--radius);
-    padding:18px;color:var(--text-3);font-size:13.5px;font-weight:300;
-  }
-  .soon .dots{display:inline-flex;gap:4px}
-  .soon .dots i{width:4px;height:4px;border-radius:50%;background:var(--text-3);
-                animation:blink 1.6s ease-in-out infinite}
-  .soon .dots i:nth-child(2){animation-delay:.22s}
-  .soon .dots i:nth-child(3){animation-delay:.44s}
-  @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
-
-  footer{position:relative;z-index:1;text-align:center;padding:28px 24px 40px;
-         color:var(--text-3);font-size:13px;font-weight:300;
-         border-top:1px solid var(--line);max-width:760px;margin:0 auto;width:100%}
-  footer .sig{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--text-2)}
+  footer{margin-top:96px;padding:26px 0 44px;border-top:3px double var(--plate);text-align:center;color:var(--ash);font-size:17px}
 
   .toast{
-    position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
-    background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text);
-    padding:11px 20px;border-radius:10px;font-size:13.5px;z-index:99;
-    box-shadow:0 18px 40px -16px rgba(0,0,0,.9);
-    transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .3s;opacity:0;
+    position:fixed;bottom:28px;left:50%;transform:translate(-50%,90px);opacity:0;
+    background:var(--paper);color:var(--ink);padding:9px 24px;transition:transform .3s,opacity .3s;
   }
   .toast.show{transform:translate(-50%,0);opacity:1}
 
-  @media (max-width:560px){
-    .wrap{padding:52px 18px 32px}
-    h1{font-size:28px}
-    .card{padding:20px}
-    .row{gap:14px}
-    .section-sub{padding-inline-start:0;margin-inline-start:0}
-    nav{flex-wrap:wrap}
+  @media (max-width:720px){
+    .wrap{padding:0 22px}
+    .plate{height:50vh;min-height:320px}
+    .plate img{object-position:66% 34%}
+    .title{margin-top:-84px}
+    .tagline{font-size:20px}
+    nav{gap:0 26px;margin-top:26px}
+    nav a{font-size:18.5px}
+    section{padding-top:64px}
+    h2{font-size:33px}
+    h3{font-size:27px}
+    .book{grid-template-columns:1fr;gap:34px}
+    .cover{width:min(230px,70vw);margin:0 auto}
+    .actions{gap:12px 20px}
+    .main{padding-inline:20px}
+    .bots{grid-template-columns:1fr}
+    .bot:first-child{padding:26px 0 30px;border-inline-end:0;border-bottom:1px solid var(--plate)}
+    .bot:last-child{padding:26px 0 0}
   }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header>
-    <div class="mark" id="mark">
-      <img src="logo.png" alt="شعار REN" id="logo">
-      <div class="fallback">REN</div>
-    </div>
+<header>
+  <div class="plate"><img src="img/riders.jpg" width="1600" height="1322" alt="رسمة قديمة لفرسان على خيولهم"></div>
+  <div class="wrap title">
     <h1>REN</h1>
-    <p class="tagline">بوتات تيليجرام وروايات تُقرأ من المتصفح</p>
-    <nav>
-      <a href="#bots"><img src="bot1.png" alt="">البوتات <span class="n">2</span></a>
-      <a href="#novels"><img src="novel.png" alt="">الروايات <span class="n">1</span></a>
+    <p class="tagline">كتب تعليمية، وروايات تُقرأ من المتصفح، وبوتات تيليجرام</p>
+    <nav aria-label="الأقسام">
+      <a href="#books">الكتب التعليمية</a>
+      <a href="#novels">الروايات</a>
+      <a href="#bots">البوتات</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
+<main class="wrap">
 
-    <!-- ============ البوتات ============ -->
-    <section id="bots">
-      <div class="section-head">
-        <span class="ico"><img src="bot1.png" alt=""></span>
-        <h2>البوتات</h2>
-        <span class="count">02</span>
-      </div>
-      <p class="section-sub">أدوات تشتغل داخل تيليجرام — اضغط البطاقة لفتح البوت مباشرة.</p>
+  <!-- ============ الكتب التعليمية ============ -->
+  <section id="books">
+    <h2>الكتب التعليمية</h2>
+    <p class="sub">كتب مجانية بصيغة PDF.</p>
 
-      <div class="list">
-
-        <a class="card" href="https://t.me/Ren_TRPTbot" target="_blank" rel="noopener noreferrer" style="animation-delay:.05s">
-          <div class="row">
-            <span class="num">01</span>
-            <div class="body">
-              <h3 class="name">Ren Tracker</h3>
-              <p class="handle">@Ren_TRPTbot</p>
-              <p class="desc">تتبّع المنتجات وتنبيهك فور تغيّر السعر، أو نزوله لسعر تحدده، أو نقص الكمية، أو رجوع المنتج للتوفّر.</p>
-              <div class="tags">
-                <span class="tag">تغيّر السعر</span>
-                <span class="tag">سعر مستهدف</span>
-                <span class="tag">نقص الكمية</span>
-                <span class="tag">توفّر المنتج</span>
-              </div>
-            </div>
-          </div>
-          <div class="foot">
-            <span class="open">فتح البوت
-              <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
-            </span>
-            <button class="copy" type="button" data-url="https://t.me/Ren_TRPTbot">نسخ الرابط</button>
-          </div>
-        </a>
-
-        <a class="card" href="https://t.me/cv_creatore_bot" target="_blank" rel="noopener noreferrer" style="animation-delay:.14s">
-          <div class="row">
-            <span class="num">02</span>
-            <div class="body">
-              <h3 class="name">CV Creator</h3>
-              <p class="handle">@cv_creatore_bot</p>
-              <p class="desc">إنشاء سيرة ذاتية متوافقة مع أنظمة الفرز الآلي ATS، بتنسيق نظيف يقرأه النظام قبل ما يوصل للموظف.</p>
-              <div class="tags">
-                <span class="tag">متوافق مع ATS</span>
-                <span class="tag">تنسيق نظيف</span>
-                <span class="tag">تصدير PDF</span>
-              </div>
-            </div>
-          </div>
-          <div class="foot">
-            <span class="open">فتح البوت
-              <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
-            </span>
-            <button class="copy" type="button" data-url="https://t.me/cv_creatore_bot">نسخ الرابط</button>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- ============ الروايات ============ -->
-    <section id="novels">
-      <div class="section-head">
-        <span class="ico"><img src="novel.png" alt=""></span>
-        <h2>الروايات</h2>
-        <span class="count">01</span>
-      </div>
-      <p class="section-sub">روايات بقارئ ويب — تفتح في المتصفح مباشرة بدون تحميل أو تسجيل.</p>
-
-      <div class="list">
-
-        <a class="card" href="https://renqwee.github.io/monte-cristo-reader/dist/" target="_blank" rel="noopener noreferrer" style="animation-delay:.05s">
-          <div class="row">
-            <span class="num">01</span>
-            <div class="body">
-              <h3 class="name">The Count of Monte Cristo</h3>
-              <p class="handle">monte-cristo-reader</p>
-              <p class="desc">رواية ألكسندر دوما الكلاسيكية بقارئ ويب مخصص، تُفتح من المتصفح على الجوال والكمبيوتر.</p>
-              <div class="tags">
-                <span class="tag">قارئ ويب</span>
-                <span class="tag">بدون تحميل</span>
-                <span class="tag">كلاسيكية</span>
-              </div>
-            </div>
-          </div>
-          <div class="foot">
-            <span class="open">ابدأ القراءة
-              <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></svg>
-            </span>
-            <button class="copy" type="button" data-url="https://renqwee.github.io/monte-cristo-reader/dist/">نسخ الرابط</button>
-          </div>
-        </a>
-
-        <div class="soon">
-          روايات أخرى قيد الإضافة
-          <span class="dots"><i></i><i></i><i></i></span>
+    <article class="book">
+      <a class="cover" href="https://renqwee.github.io/letter-rider/The-Letter-Rider.pdf" target="_blank" rel="noopener">
+        <img src="img/letter-rider.jpg" width="640" height="942" alt="غلاف كتاب The Letter Rider">
+      </a>
+      <div>
+        <h3><bdi>The Letter Rider</bdi></h3>
+        <p class="by">الإنجليزية للناطقين بالعربية</p>
+        <p class="desc">يبدأ معك من أول صوت في الإنجليزية ويوصلك لكتابة رسالة كاملة. ١٦ فصلًا، في كل فصل شرح وأمثلة وكلمات جديدة وخمسة تمارين، والإجابات في آخر الكتاب. وكلمة <bdi>listen</bdi> داخل الكتاب تفتح لك صفحة تسمع فيها النطق.</p>
+        <p class="note">الشرح بإنجليزية بسيطة. ٢٢٩ صفحة، وحجم الملف ٥٨ ميقا.</p>
+        <div class="actions">
+          <a class="main" href="https://renqwee.github.io/letter-rider/The-Letter-Rider.pdf" target="_blank" rel="noopener">افتح الكتاب</a>
+          <a class="link" href="https://renqwee.github.io/letter-rider/" target="_blank" rel="noopener">صفحة الأصوات</a>
+          <button class="link copy" type="button" data-url="https://renqwee.github.io/letter-rider/The-Letter-Rider.pdf">نسخ الرابط</button>
         </div>
-
       </div>
-    </section>
+    </article>
+  </section>
 
-  </main>
-</div>
+  <!-- ============ الروايات ============ -->
+  <section id="novels">
+    <h2>الروايات</h2>
+    <p class="sub">تفتح في المتصفح مباشرة بدون تحميل أو تسجيل.</p>
 
-<footer>
-  <p class="sig">REN</p>
-  <p>جميع الحقوق محفوظة &copy; <span id="year">2026</span></p>
-</footer>
+    <article class="book">
+      <a class="cover type" href="https://renqwee.github.io/monte-cristo-reader/dist/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <span>Alexandre Dumas</span>
+        <b>The Count <small>of</small> Monte Cristo</b>
+        <i></i>
+      </a>
+      <div>
+        <h3><bdi>The Count of Monte Cristo</bdi></h3>
+        <p class="by">ألكسندر دوما</p>
+        <p class="desc">الرواية الكلاسيكية بقارئ ويب مخصص، تُفتح من المتصفح على الجوال والكمبيوتر.</p>
+        <div class="actions">
+          <a class="main" href="https://renqwee.github.io/monte-cristo-reader/dist/" target="_blank" rel="noopener">ابدأ القراءة</a>
+          <button class="link copy" type="button" data-url="https://renqwee.github.io/monte-cristo-reader/dist/">نسخ الرابط</button>
+        </div>
+      </div>
+    </article>
+    <p class="soon">روايات أخرى قيد الإضافة.</p>
+  </section>
 
-<div class="toast" id="toast">تم نسخ الرابط</div>
+  <!-- ============ البوتات ============ -->
+  <section id="bots">
+    <h2>البوتات</h2>
+    <p class="sub">أدوات تشتغل داخل تيليجرام.</p>
+
+    <div class="bots">
+      <article class="bot">
+        <h3><bdi>Ren Tracker</bdi></h3>
+        <p class="by">@Ren_TRPTbot</p>
+        <p class="desc">تتبّع المنتجات وتنبيهك فور تغيّر السعر، أو نزوله لسعر تحدده، أو نقص الكمية، أو رجوع المنتج للتوفّر.</p>
+        <div class="actions">
+          <a class="main" href="https://t.me/Ren_TRPTbot" target="_blank" rel="noopener">فتح البوت</a>
+          <button class="link copy" type="button" data-url="https://t.me/Ren_TRPTbot">نسخ الرابط</button>
+        </div>
+      </article>
+      <article class="bot">
+        <h3><bdi>CV Creator</bdi></h3>
+        <p class="by">@cv_creatore_bot</p>
+        <p class="desc">إنشاء سيرة ذاتية متوافقة مع أنظمة الفرز الآلي ATS، بتنسيق نظيف يقرأه النظام قبل ما يوصل للموظف، مع تصدير PDF.</p>
+        <div class="actions">
+          <a class="main" href="https://t.me/cv_creatore_bot" target="_blank" rel="noopener">فتح البوت</a>
+          <button class="link copy" type="button" data-url="https://t.me/cv_creatore_bot">نسخ الرابط</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>جميع الحقوق محفوظة &copy; <bdi>REN <span id="year">2026</span></bdi></footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-  // بديل الشعار إذا ما كان ملف logo.png موجوداً
-  var logo = document.getElementById('logo');
-  logo.addEventListener('error', function(){ document.getElementById('mark').classList.add('no-img'); });
-  if (logo.complete && logo.naturalWidth === 0) document.getElementById('mark').classList.add('no-img');
-
   document.getElementById('year').textContent = new Date().getFullYear();
 
   var toast = document.getElementById('toast'), t;
@@ -327,8 +246,8 @@
   }
 
   document.querySelectorAll('.copy').forEach(function(btn){
-    btn.addEventListener('click', function(e){
-      e.preventDefault(); e.stopPropagation();
+    btn.addEventListener('click', function(){
+      if (!navigator.clipboard) { showToast('تعذّر النسخ'); return; }
       navigator.clipboard.writeText(btn.dataset.url)
         .then(function(){ showToast('تم نسخ الرابط'); })
         .catch(function(){ showToast('تعذّر النسخ'); });
